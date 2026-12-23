@@ -10,3 +10,4 @@
 
 - 수선전도(首善全圖): 국립중앙박물관 소장 (남산 1304), 공공누리 제1유형(출처표시)
   https://www.emuseum.go.kr/detail?relicId=PS0100100100300130400000
+  - 현대 지도: © OpenStreetMap contributors (ODbL) https://www.openstreetmap.org/copyright
