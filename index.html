@@ -4,8 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OldMap_OldStory</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    body { margin: 0; }
+    h1 { position: absolute; z-index: 1; margin: 12px; }
+    #map { height: 100vh; }
+  </style>
 </head>
 <body>
   <h1>과거를 걷다</h1>
+  <div id="map"></div>
+  <script>
+    const map = new maplibregl.Map({
+      container: 'map',
+      center: [126.977, 37.5796],
+      zoom: 13,
+      minZoom: 9,
+      maxZoom: 16,
+      style: {
+        version: 8,
+        sources: {
+          seoul: {
+            type: 'raster',
+            tiles: [location.origin + '/tiles/seoul-base/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            minzoom: 10,
+            maxzoom: 16,
+            attribution: '© OpenStreetMap contributors'
+          }
+        },
+        layers: [{ id: 'seoul', type: 'raster', source: 'seoul' }]
+      }
+    });
+  </script>
 </body>
 </html>
