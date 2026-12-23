@@ -10,11 +10,13 @@
     body { margin: 0; }
     h1 { position: absolute; z-index: 1; margin: 12px; }
     #map { height: 100vh; }
+    #opacity { position: absolute; z-index: 1; bottom: 40px; left: 15%; width: 70%; }
   </style>
 </head>
 <body>
   <h1>과거를 걷다</h1>
   <div id="map"></div>
+  <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.6">
   <script>
     const map = new maplibregl.Map({
       container: 'map',
@@ -32,10 +34,26 @@
             minzoom: 10,
             maxzoom: 16,
             attribution: '© OpenStreetMap contributors'
+          },
+          susieon: {
+            type: 'raster',
+            tiles: [location.origin + '/tiles/susieon/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            minzoom: 12,
+            maxzoom: 16,
+            attribution: '수선전도: 국립중앙박물관 (가공)'
           }
         },
-        layers: [{ id: 'seoul', type: 'raster', source: 'seoul' }]
+        layers: [
+          { id: 'seoul', type: 'raster', source: 'seoul' },
+          { id: 'susieon', type: 'raster', source: 'susieon', paint: { 'raster-opacity': 0.6 } }
+        ]
       }
+    });
+
+    const slider = document.getElementById('opacity');
+    slider.addEventListener('input', () => {
+      map.setPaintProperty('susieon', 'raster-opacity', Number(slider.value));
     });
   </script>
 </body>
