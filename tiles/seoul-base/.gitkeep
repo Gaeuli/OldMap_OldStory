@@ -1,0 +1,6 @@
+이 폴더에 QGIS로 생성한 서울 전역 베이스 지도 XYZ 타일을 {z}/{x}/{y}.png 구조로 넣으세요.
+예: public/tiles/seoul-base/12/3419/1571.png
+
+처음부터 끝까지 따라 하는 생성 가이드: ../../docs/qgis-base-tiles-guide.md
+
+수선전도 타일(public/tiles/susieon/)과 달리 이 타일은 서울 전역을 커버해야 하므로 파일 수가 훨씬 많습니다.
