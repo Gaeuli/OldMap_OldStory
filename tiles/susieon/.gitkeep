@@ -1,2 +1,0 @@
-이 폴더에 QGIS + gdal2tiles로 생성한 수선전도 XYZ 타일을 {z}/{x}/{y}.png 구조로 넣으세요.
-예: public/tiles/susieon/14/1234/5678.png
