@@ -9,8 +9,8 @@
   <style>
     body { margin: 0; }
     h1 { position: absolute; z-index: 1; margin: 12px; }
-    #map { height: 100vh; }
-    #opacity { position: absolute; z-index: 1; bottom: 40px; left: 15%; width: 70%; }
+    #map { height: 100vh; height: 100dvh; }
+    #opacity { position: absolute; z-index: 1; bottom: 70px; left: 15%; width: 70%; }
   </style>
 </head>
 <body>
@@ -23,7 +23,7 @@
       center: [126.977, 37.5796],
       zoom: 13,
       minZoom: 9,
-      maxZoom: 16,
+      maxZoom: 18,
       style: {
         version: 8,
         sources: {
@@ -36,25 +36,39 @@
             attribution: '© OpenStreetMap contributors'
           },
           susieon: {
-            type: 'raster',
-            tiles: [location.origin + '/tiles/susieon/{z}/{x}/{y}.png'],
-            tileSize: 256,
-            minzoom: 12,
-            maxzoom: 16,
+            type: 'geojson',
+            data: location.origin + '/data/susieon.geojson',
+            tolerance: 0.2,
             attribution: '수선전도: 국립중앙박물관 (가공)'
           }
         },
         layers: [
           { id: 'seoul', type: 'raster', source: 'seoul' },
-          { id: 'susieon', type: 'raster', source: 'susieon', paint: { 'raster-opacity': 0.6 } }
+          { id: 'paper', type: 'fill', source: 'susieon', filter: ['==', 'kind', 'paper'],
+            paint: { 'fill-color': '#f4e4c1', 'fill-opacity': 0.6 } },
+          { id: 'ink', type: 'fill', source: 'susieon', filter: ['==', 'kind', 'ink'],
+            paint: { 'fill-color': '#3a2b25', 'fill-opacity': 0.6 } },
+          { id: 'name', type: 'fill', source: 'susieon', filter: ['==', 'kind', 'name'],
+            paint: { 'fill-opacity': 0 } }
         ]
       }
     });
 
     const slider = document.getElementById('opacity');
     slider.addEventListener('input', () => {
-      map.setPaintProperty('susieon', 'raster-opacity', Number(slider.value));
+      map.setPaintProperty('paper', 'fill-opacity', Number(slider.value));
+      map.setPaintProperty('ink', 'fill-opacity', Number(slider.value));
     });
+
+    // 옛 글자를 누르면 이름 보여 주기
+    map.on('click', 'name', (event) => {
+      new maplibregl.Popup()
+        .setLngLat(event.lngLat)
+        .setText(event.features[0].properties.title)
+        .addTo(map);
+    });
+    map.on('mouseenter', 'name', () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', 'name', () => { map.getCanvas().style.cursor = ''; });
   </script>
 </body>
 </html>
