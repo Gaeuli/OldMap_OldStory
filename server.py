@@ -2,9 +2,12 @@ import sqlite3
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
-SQL_FILE = Path(__file__).parent / "data" / "places.sql"
+BASE = Path(__file__).parent
+SQL_FILE = BASE / "data" / "places.sql"
 
 
 @app.get("/api/places")
@@ -15,3 +18,12 @@ def get_places():
     rows = db.execute("SELECT * FROM places ORDER BY id").fetchall()
     db.close()
     return [dict(row) for row in rows]
+
+
+@app.get("/")
+def home():
+    return FileResponse(BASE / "index.html")
+
+
+app.mount("/data", StaticFiles(directory=BASE / "data"))
+app.mount("/tiles", StaticFiles(directory=BASE / "tiles"))
