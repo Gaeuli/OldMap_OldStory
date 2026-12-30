@@ -69,6 +69,20 @@
     });
     map.on('mouseenter', 'name', () => { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', 'name', () => { map.getCanvas().style.cursor = ''; });
+
+        // 서버에서 장소를 받아 표시하기
+    fetch('/api/places')
+      .then((response) => response.json())
+      .then((places) => {
+        places.forEach((place) => {
+          const popup = new maplibregl.Popup({ offset: 30 })
+            .setText(place.name + ' (' + place.hanja + ') ' + place.description);
+          new maplibregl.Marker({ color: '#8b2e2e' })
+            .setLngLat([place.lng, place.lat])
+            .setPopup(popup)
+            .addTo(map);
+        });
+      });
   </script>
 </body>
 </html>
